@@ -1,0 +1,21 @@
+{
+  "name": "hyperframe-test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "preview": "npx hyperframes preview",
+    "render": "set PATH=%PATH%;./node_modules/ffmpeg-static;./node_modules/ffprobe-static/bin/win32/x64 && npx hyperframes render . --output output.mp4",
+    "render:ffmpeg": "node_modules/ffmpeg-static/ffmpeg.exe -y -loop 1 -i \"微信图片_20260430144304_23_662.jpg\" -loop 1 -i \"微信图片_20260430144240_22_662.jpg\" -filter_complex \"[1:v]scale=768:1024:force_original_aspect_ratio=decrease,crop=768:1024,format=yuva420p,fade=t=in:st=0:d=3[fg];[0:v]scale=768:1024:force_original_aspect_ratio=increase,crop=768:1024[bg];[bg][fg]overlay=0:0:shortest=1\" -t 3 -c:v libx264 -pix_fmt yuv420p output.mp4",
+    "lint": "npx hyperframes lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "hyperframes": "^0.4.39"
+  }
+}

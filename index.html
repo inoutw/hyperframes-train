@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片渐变过渡</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+    }
+    
+    [data-composition-id="image-transition"] {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    
+    .image-container {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    
+    #img-second {
+      z-index: 1;
+    }
+    
+    #img-first {
+      z-index: 2;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="image-transition" data-composition-id="image-transition" data-width="768" data-height="1024" data-start="0" data-duration="3">
+    <div class="image-container">
+      <!-- 第二张图片（底层） -->
+      <img id="img-second" src="微信图片_20260430144304_23_662.jpg" alt="第二张图片">
+      <!-- 第一张图片（上层，渐变显示） -->
+      <img id="img-first" src="微信图片_20260430144240_22_662.jpg" alt="第一张图片">
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    
+    const tl = gsap.timeline({ paused: true });
+    
+    // 视频总时长 5 秒
+    // 0-1秒：显示第二张图片
+    // 1-4秒：渐变过渡到第一张图片（持续3秒）
+    // 4-5秒：显示第一张图片
+    
+    // 渐变过渡：第二张图片渐变到第一张图片
+    tl.to("#img-first", {
+      opacity: 1,
+      duration: 3,
+      ease: "power2.inOut"
+    }, 0);
+    
+    window.__timelines["image-transition"] = tl;
+  </script>
+</body>
+</html>
